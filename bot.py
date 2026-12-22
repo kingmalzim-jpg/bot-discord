@@ -48,7 +48,7 @@ async def ranking(ctx):
     for i, (uid, info) in enumerate(ordenado, 1):
         texto += f"{i}º - {info.get('nome', 'User')} - {info.get('total', 0)} dias\n"
     await ctx.send(texto)
-    @bot.command()
+@bot.command()
 async def fila(ctx):
     dados = carregar("ranking.json")
     lista = dados.get("fila", [])
@@ -85,12 +85,11 @@ async def sair(ctx):
     dados["fila"] = lista
     salvar("ranking.json", dados)
     await ctx.send(f"👋 {ctx.author.mention} saiu da fila.")
-    @bot.command()
+@bot.command()
 async def limparfila(ctx):
-    if not ctx.author.guild_permissions.administrator:
-        await ctx.send("Só admin pode limpar a fila!")
+    if ctx.author.id != ADMIN_ID:
         return
-    salvar("ranking.json", {"fila": []})
+    fila_ativa.clear()
     await ctx.send("🧹 Fila limpa!")
 
 @bot.command()
