@@ -217,9 +217,10 @@ class MenuFila(discord.ui.View):
             if m:
                 overwrites_t2[m] = discord.PermissionOverwrite(connect=True, view_channel=True)
         cal1 = await guild.create_voice_channel("CAL TIME 1", overwrites=overwrites_t1)
-        cal2 = await guild.create_voice_channel("CAL TIME 2", overwrites=overwrites_t2)
-        await canal_texto.send(f"Partida criada! Modo {fila_atual['modo']}\nTime 1: {', '.join([f'<@{x}>' for x in fila_atual['time1}'])}\nTime 2: {', '.join([f'<@{x}>' for x in fila_atual['time2}'])}\nManda aqui o ID e a senha.\nCapitao Time 1: <@{fila_atual['time1'][0]}> | Capitao Time 2: <@{fila_atual['time2'][0]}>\nCal 1: {cal1.mention} | Cal 2: {cal2.mention}", view=FinalizarView())
-        await interaction.response.send_message(f"Partida criada! Canal {canal_texto.mention}", ephemeral=False)
+        cal2 = await guild.create_voice_channel("CAL TIME 2", overwrites=overwrites_t2)        await canal_texto.send(f"Partida criada! Modo {fila_atual['modo']}\nTime 1: {', '.join([f'<@{x}>' for x in fila_atual['time1}'])}\nTime 2: {', '.join([f'<@{x}>' for x in fila_atual['time2}'])}\nManda aqui o ID e a senha.\nCapitao Time 1: <@{fila_atual['time1'][0]}> | Capitao Time 2: <@{fila_atual['time2'][0]}>\nCal 1: {cal1.mention} | Cal 2: {cal2.mention}", view=FinalizarView())
+        t1_texto = " ".join([f"<@{x}>" for x in fila_atual["time1"]])
+t2_texto = " ".join([f"<@{x}>" for x in fila_atual["time2"]])
+await canal_texto.send(f"Partida criada! Modo {fila_atual['modo']}\nTime 1: {t1_texto}\nTime 2: {t2_texto}\nManda aqui o ID e a senha.\nCapitao Time 1: <@{fila_atual['time1'][0]}> | Capitao Time 2: <@{fila_atual['time2'][0]}>", view=FinalizarView())
 
 @bot.command()
 async def fila(ctx, modo: str = "1x1"):
