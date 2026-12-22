@@ -22,11 +22,10 @@ def carregar(nome):
 def salvar(nome, dados):
     with open(nome, "w", encoding="utf-8") as f:
         json.dump(dados, f, indent=2, ensure_ascii=False)
-
 @bot.event
 async def on_ready():
     print(f"Logado como {bot.user}")
-    @bot.command()
+@bot.command()
 async def checkin(ctx):
     hoje = str(date.today())
     dados = carregar("checkin.json")
